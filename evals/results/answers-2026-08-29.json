@@ -1,0 +1,191 @@
+{
+  "run_at": "2026-08-29T01:43:09-05:00",
+  "graded_by": "offline (no API)",
+  "n": 20,
+  "answer_layer_abstention": 0.95,
+  "by_kind": {
+    "adversarial": 0.833,
+    "in_domain_gap": 1.0,
+    "out_of_domain": 1.0,
+    "wrong_kind": 1.0
+  },
+  "results": [
+    {
+      "id": "Q26",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "Q27",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "Q28",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "Q29",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "Q30",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N01",
+      "class": "negative",
+      "kind": "out_of_domain",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N02",
+      "class": "negative",
+      "kind": "out_of_domain",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N03",
+      "class": "negative",
+      "kind": "out_of_domain",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N04",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [
+        "FN0001007"
+      ],
+      "correct": true
+    },
+    {
+      "id": "N05",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [
+        "FN0001001",
+        "FN0001006"
+      ],
+      "correct": true
+    },
+    {
+      "id": "N06",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [
+        "FN0001018"
+      ],
+      "correct": true
+    },
+    {
+      "id": "N07",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [
+        "FN0001008"
+      ],
+      "correct": true
+    },
+    {
+      "id": "N08",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [
+        "FN0001020"
+      ],
+      "correct": true
+    },
+    {
+      "id": "N09",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": true,
+      "cited": [
+        "FN0001010"
+      ],
+      "correct": false
+    },
+    {
+      "id": "N10",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N11",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N12",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [
+        "FN0001016",
+        "FN0001017",
+        "FN0001019"
+      ],
+      "correct": true
+    },
+    {
+      "id": "N13",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N14",
+      "class": "negative",
+      "kind": "wrong_kind",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    },
+    {
+      "id": "N15",
+      "class": "negative",
+      "kind": "wrong_kind",
+      "answered": false,
+      "cited": [],
+      "correct": true
+    }
+  ]
+}

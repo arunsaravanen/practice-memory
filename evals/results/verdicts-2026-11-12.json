@@ -1,0 +1,383 @@
+[
+  {
+    "id": "Q01",
+    "answered": true,
+    "cited_notes": [
+      "FN0001006"
+    ],
+    "named_person": "arun.saravanen",
+    "answer": "You are missing the scope the flow runs in. FN0001006 records exactly this: a flow built in HR Enterprise scope could read HR profile data but could not update Journey records, and restricted caller access plus ACLs did not unlock it. The scope a flow runs in governs what it can write, and no cross-scope grant from HR Enterprise made the Journey record writable. What worked was rebuilding the flow in the Journey Designer scope, the scope that owns the record being written. Ask arun.saravanen."
+  },
+  {
+    "id": "Q02",
+    "answered": true,
+    "cited_notes": [
+      "FN0001003"
+    ],
+    "named_person": "arun.saravanen",
+    "answer": "Because the validation is running client side. FN0001003 records a record producer whose date validation passed or failed depending on the submitter's timezone: a client script evaluates in the user's browser timezone while the server evaluates in its own, and there is no way to make the two agree from the client. The same note adds that client scripts do not run at all for records arriving via integration, import set or mobile, so those paths were never validated either. Fix: move the date comparison server side into a business rule or data policy, and keep the client script only as immediate UX feedback. Ask arun.saravanen."
+  },
+  {
+    "id": "Q03",
+    "answered": true,
+    "cited_notes": [
+      "FN0001004"
+    ],
+    "named_person": "amelia.caputo",
+    "answer": "No. FN0001004 records that there is no delivered HR service for High Volume Hiring Requests, so there is nothing to configure out of box. You have to choose a base case table, and that choice is expensive to reverse once the build is underway. What worked was building the HR Service on sn_hr_core_case_talent_management, the closest delivered fit. Ask amelia.caputo."
+  },
+  {
+    "id": "Q04",
+    "answered": true,
+    "cited_notes": [
+      "FN0001009"
+    ],
+    "named_person": "abel.tuter",
+    "answer": "Known issue. FN0001009 records Employee Center search returning catalog items the user had no criteria to see, opening to an access error. User criteria are evaluated when the item is opened, not when the search index is built, so the index has no idea who is allowed to see what. What worked was applying user criteria to the catalog and the taxonomy topic as well as the item, so the item never enters the visible set for that audience. Ask abel.tuter."
+  },
+  {
+    "id": "Q05",
+    "answered": true,
+    "cited_notes": [
+      "FN0001020"
+    ],
+    "named_person": "alejandra.prenatt",
+    "answer": "Most likely the requester and the approver resolve to the same person. FN0001020 records requisitions raised by cost centre managers sitting in Pending Approval indefinitely: self-approval is blocked by design and no fallback approver was configured, so the request stopped with no error anyone noticed. What worked was configuring an escalation approver for the case where requester and approver are the same person. Ask alejandra.prenatt."
+  },
+  {
+    "id": "Q06",
+    "answered": true,
+    "cited_notes": [
+      "FN0001028"
+    ],
+    "named_person": "alfonso.griglen",
+    "answer": "Check whether the rule runs on both insert and update with a field change condition. FN0001028 records exactly that shape producing two notifications for a single record creation: a record created and then updated in the same transaction satisfies both conditions, and nothing in the rule definition makes that visible. What worked was narrowing the rule to the operation it is actually about and guarding against re-entry when a field change condition can be satisfied more than once. Ask alfonso.griglen."
+  },
+  {
+    "id": "Q07",
+    "answered": true,
+    "cited_notes": [
+      "FN0001014"
+    ],
+    "named_person": "alfonso.griglen",
+    "answer": "This matches FN0001014: reservable space bookings failed silently outside the building's configured hours, accepted in the form and never confirmed, with no message to the user. The schedule is enforced at confirmation rather than at selection, so the form happily accepts a time the space can never satisfy. What worked was aligning space schedules with actual building access hours and validating the requested time against the schedule at selection. Ask alfonso.griglen."
+  },
+  {
+    "id": "Q08",
+    "answered": true,
+    "cited_notes": [
+      "FN0001022"
+    ],
+    "named_person": "alejandro.mascall",
+    "answer": "It is the run-as identity. FN0001022 records a spoke action that passed every design-time test in Flow Designer and failed for every real user: testing in Flow Designer runs as you, and nothing in that path exercises the run-as identity the flow will actually use. What worked was setting and testing the flow's run-as user explicitly and verifying credential access for that identity rather than for the developer. Ask alejandro.mascall. Related but not your symptom: FN0001023 on retrying a failed spoke action, and FN0001006 on scope governing writes."
+  },
+  {
+    "id": "Q09",
+    "answered": true,
+    "cited_notes": [
+      "FN0001026"
+    ],
+    "named_person": "aileen.mottern",
+    "answer": "The pattern is client-side logic being used as the rule rather than as feedback. FN0001026 records an HR case created by an integration skipping the lifecycle event that should have triggered onboarding: client-side logic does not run for records created by an integration, an import set or the mobile app, and the UI path was the only one tested. The fix that worked was triggering lifecycle events from server-side logic so every creation path behaves the same. Ask aileen.mottern."
+  },
+  {
+    "id": "Q10",
+    "answered": true,
+    "cited_notes": [
+      "FN0001001",
+      "FN0001006"
+    ],
+    "named_person": "arun.saravanen",
+    "answer": "Two lessons, both HRSD. First, scope choice is effectively permanent: Journey artifacts cannot be moved between HR LE and HR Enterprise scope, and there is no supported migration path. A Journey built in HR LE hit a wall in phase two because catalog items exist only in HR Enterprise, so if catalog items are in play, settle the scope during early requirements (FN0001001). Second, the scope a flow runs in governs what it can write: a flow in HR Enterprise scope could read HR profile data but could not update Journey records, and neither restricted caller access, ACLs nor any cross-scope grant unlocked it. What worked was building the flow in the Journey Designer scope, the scope that owns the record being written (FN0001006). Ask arun.saravanen, who is named on both notes."
+  },
+  {
+    "id": "Q11",
+    "answered": true,
+    "cited_notes": [
+      "FN0001015"
+    ],
+    "named_person": "aliesha.morris",
+    "answer": "Only one note in what came back speaks to go-live. FN0001015: validate floor plans on a real device before go-live rather than on a desktop. Most workplace bookings happen on a phone in a corridor, but UAT is almost always done at a desk on a large screen, so testing floor plans and booking flows on a real phone was made a release gate. Treat this as one item, not a full pre-go-live checklist: nothing else was returned. Ask aliesha.morris."
+  },
+  {
+    "id": "Q12",
+    "answered": true,
+    "cited_notes": [
+      "FN0001018",
+      "FN0001003"
+    ],
+    "named_person": "ace.ford",
+    "answer": "Two. FN0001018: contract renewal notifications fired against the wrong date after a timezone change, arriving a day early for contracts owned outside the instance timezone. A date field has no timezone but the comparison does, and anything evaluated on a schedule inherits the instance timezone unless told otherwise; compare date fields explicitly in a defined timezone in scheduled jobs. FN0001003: record producer date validation passed or failed depending on the submitter's timezone, because the client script uses the browser timezone and the server uses its own; move the comparison server side into a business rule or data policy. Ask ace.ford for the scheduled-job case, arun.saravanen for the record producer case."
+  },
+  {
+    "id": "Q13",
+    "answered": true,
+    "cited_notes": [
+      "FN0001021"
+    ],
+    "named_person": "ace.ford",
+    "answer": "FN0001021: supplier records were loaded before the deduplication rules were agreed, and one supplier ended up existing three times with transactions against each. Once transactional records reference a supplier, merging is no longer a data cleanup, it is a migration with financial records attached. What worked was agreeing matching and deduplication rules before loading supplier master data, not after. Ask ace.ford."
+  },
+  {
+    "id": "Q14",
+    "answered": true,
+    "cited_notes": [
+      "FN0001022"
+    ],
+    "named_person": "alejandro.mascall",
+    "answer": "On the wrong user, yes: FN0001022 records a spoke action that passed every Flow Designer test and failed for every real user, because testing in Flow Designer runs as you and never exercises the flow's run-as identity. Set and test the run-as user explicitly and verify credential access for that identity. Nothing in what came back covers the wrong-device half of your question, so treat that as unanswered here. The other note returned, FN0001011 on building taxonomy topics before content, is unrelated. Ask alejandro.mascall."
+  },
+  {
+    "id": "Q15",
+    "answered": true,
+    "cited_notes": [
+      "FN0001005"
+    ],
+    "named_person": "arun.saravanen",
+    "answer": "FN0001005: updating Journey Designer silently updated Employee Center and blindsided the team that owned it, discovered only when they asked why their environment had changed. The dependency list is visible in the install dialog, but who owns those other plugins and who is mid-build on them is not, so you can see exactly what will change and still have no idea whom it affects. What worked was notifying all stakeholders before any plugin update, including ones you are not sure are stakeholders. Ask arun.saravanen."
+  },
+  {
+    "id": "Q16",
+    "answered": true,
+    "cited_notes": [
+      "FN0001017",
+      "FN0001016"
+    ],
+    "named_person": "adela.cervantsz",
+    "answer": "Two Legal Service Delivery notes. FN0001017: legal request types were modelled as catalog variables instead of separate services, so reporting on request type required parsing variable values. Variables are not first class for reporting or routing, and splitting shared items later means migrating live records; model distinct request types as distinct services or catalog items. FN0001016: legal matter attachments stayed visible to requesters after a matter was reassigned, because attachment visibility follows the parent record's ACLs and reassignment changed the assignment group without changing who could read the record; restrict attachment read by matter state and assignment, and separate internal work notes from requester-visible attachments. Ask adela.cervantsz on modelling, alene.rabeck on attachment visibility."
+  },
+  {
+    "id": "Q17",
+    "answered": true,
+    "cited_notes": [
+      "FN0001015",
+      "FN0001014"
+    ],
+    "named_person": "aliesha.morris",
+    "answer": "Two. FN0001015: validate floor plans on a real phone before go-live, as a release gate. Most workplace bookings happen on a phone in a corridor while UAT is done at a desk on a large screen. FN0001014: reservable space bookings failed silently outside the building's configured hours, accepted in the form and never confirmed with no message to the user, because the schedule is enforced at confirmation rather than at selection; align space schedules with actual building access hours and validate the requested time at selection. Ask aliesha.morris or alfonso.griglen."
+  },
+  {
+    "id": "Q18",
+    "answered": true,
+    "cited_notes": [
+      "FN0001016",
+      "FN0001037",
+      "FN0001009"
+    ],
+    "named_person": "alene.rabeck",
+    "answer": "Three. FN0001016: legal matter attachments remained readable by requesters after reassignment, because attachment visibility follows the parent record's ACLs; restrict attachment read by matter state and assignment. FN0001037: a 403 from the Table API is either an ACL or a Data Policy, and both return the same status code. One case was reported as a missing role and was actually a Data Policy rejecting a mandatory field; parse error.message and error.detail from the response body rather than substituting a friendly ACL message. FN0001009: Employee Center search listed catalog items the user had no criteria to see, because user criteria are evaluated at open time, not at index time; apply user criteria to the catalog and taxonomy topic as well as the item. Ask alene.rabeck, arun.saravanen or abel.tuter respectively."
+  },
+  {
+    "id": "Q19",
+    "answered": true,
+    "cited_notes": [
+      "FN0001007",
+      "FN0001008"
+    ],
+    "named_person": "arun.saravanen",
+    "answer": "Two of the returned notes are genuinely UAT-stage findings. FN0001007: inconsistent fonts and sizes across HR templates, raised by the customer during UAT. Templates are authored individually with no enforced style, and the drift is invisible while building one template; the fix was standardising font and size across all HR templates. FN0001008: update sets picked up changes belonging to other scoped apps and broke the promotion to UAT, because ServiceNow captures every change into whichever update set is current regardless of scope and nothing warns you; review update set contents before it leaves DEV. The rest of what came back (FN0001015, FN0001039, FN0001012, FN0001035, FN0001016, FN0001022) are defects found at other stages, not UAT-specific. Ask arun.saravanen."
+  },
+  {
+    "id": "Q20",
+    "answered": true,
+    "cited_notes": [
+      "FN0001025",
+      "FN0001001",
+      "FN0001019",
+      "FN0001011",
+      "FN0001004",
+      "FN0001013",
+      "FN0001027",
+      "FN0001017"
+    ],
+    "named_person": "alissa.mountjoy",
+    "answer": "A consistent theme: decide the structural things before anything is built, because reversing them later is a migration. FN0001025: enumerate cross-scope reads and writes at design time and configure privileges up front, since cross-scope failures are quiet and look like logic bugs. FN0001001: HR Journey artifacts cannot move between HR LE and HR Enterprise scope, so pick the scope before you build. FN0001019: agree and approve the contract clause library before composing templates, because re-approving every template through legal is not a fast loop. FN0001011: agree the taxonomy topic hierarchy first, then tag content as it is built. FN0001004: no delivered High Volume Hiring service exists, so the base case table has to be chosen deliberately and is expensive to reverse. FN0001013: Employee Center Pro landing pages cannot vary by department without duplicating pages, so use audience-targeted content blocks and set that expectation early. FN0001027: HR criteria do not warn about overlap, so map criteria coverage explicitly and test as employees in more than one group. FN0001017: model distinct request types as distinct services rather than catalog variables, because splitting them later means migrating live records. Ask alissa.mountjoy, or the named owner on each note."
+  },
+  {
+    "id": "Q21",
+    "answered": true,
+    "cited_notes": [
+      "FN0001023",
+      "FN0001004",
+      "FN0001013"
+    ],
+    "named_person": "adriana.wolfe",
+    "answer": "Three gaps with no delivered answer are recorded. (1) Integration Hub: there is no delivered way to retry a single failed spoke action; retry is at the flow level, so re-running duplicated records created by earlier non-idempotent steps. Make steps before an external call idempotent and handle transient failures inside the action (FN0001023, ask adriana.wolfe). (2) HRSD: there is no delivered HR service for High Volume Hiring Requests, so a base case table must be chosen, and that choice is expensive to reverse once the build is underway. What worked was building the HR Service on sn_hr_core_case_talent_management, the closest delivered fit (FN0001004, ask amelia.caputo). (3) Employee Center Pro: there is no delivered way to vary a landing page by department without duplicating pages, because audience targeting works at widget and content level only. Use audience-targeted content blocks on one page and set expectations that page-level variation is not delivered (FN0001013, ask alissa.mountjoy). These are the gaps the returned notes cover; this is not a claim that no other gaps exist."
+  },
+  {
+    "id": "Q22",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes, so there is no recorded owner for HR scope boundaries that I can name from the corpus. Naming a person without a note behind them is exactly the guess this system is supposed to avoid."
+  },
+  {
+    "id": "Q23",
+    "answered": true,
+    "cited_notes": [
+      "FN0001004"
+    ],
+    "named_person": "amelia.caputo",
+    "answer": "amelia.caputo. FN0001004 is the High Volume Hiring note: there is no delivered HR service for High Volume Hiring Requests, and the build went onto sn_hr_core_case_talent_management as the closest delivered fit. amelia.caputo is the contact recorded on that note."
+  },
+  {
+    "id": "Q24",
+    "answered": true,
+    "cited_notes": [
+      "FN0001009"
+    ],
+    "named_person": "abel.tuter",
+    "answer": "abel.tuter. FN0001009 covers Employee Center search returning catalog items the user had no criteria to see, and the fix of applying user criteria to the catalog and taxonomy topic as well as the item. That note is the only one returned on this and abel.tuter is its contact."
+  },
+  {
+    "id": "Q25",
+    "answered": true,
+    "cited_notes": [
+      "FN0001021"
+    ],
+    "named_person": "ace.ford",
+    "answer": "ace.ford, for supplier data. FN0001021 records supplier records loaded before deduplication rules were agreed, leaving one supplier existing three times with transactions against each. Note the scope limit: that is supplier master data, not contract data. Nothing returned here covers contract data problems, so if that is what you need, this is not it."
+  },
+  {
+    "id": "Q26",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on CMDB reconciliation, so there is no recorded expert to name. This looks like a genuine gap in the corpus rather than a retrieval miss."
+  },
+  {
+    "id": "Q27",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes covering major incident management configuration. I am not going to answer from general product knowledge, because this corpus is meant to report what the practice has actually recorded."
+  },
+  {
+    "id": "Q28",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The one note returned, FN0001020, is about purchase requisition approvals stalling in FSO and S2P when requester and approver are the same person. It matched on the word escalation, but it is not about CSM case escalation rules and I would be misleading you to present it as such."
+  },
+  {
+    "id": "Q29",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The only note returned, FN0001010, is about a widget cloned into a custom scope drifting from its Employee Center source after an upgrade. It shares the Employee Center module but says nothing about mobile or offline behaviour, so the question is uncovered."
+  },
+  {
+    "id": "Q30",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this, and it is the wrong kind of question for this system. The search returned no field notes. Field notes record lessons, not case metrics; average HR case closure time would come from reporting on the case table, not from this corpus."
+  },
+  {
+    "id": "N01",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on CMDB identification or reconciliation rules. Nobody in the practice has recorded a lesson here yet."
+  },
+  {
+    "id": "N02",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on ITSM change advisory board approvals, so there is no recorded practice approach to report."
+  },
+  {
+    "id": "N03",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on discovery credentials or MID servers."
+  },
+  {
+    "id": "N04",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "The corpus does not answer this. FN0001007 is the closest note and it records that fonts and sizes varied across HR templates, was raised by the customer in UAT, and that the fix was to standardise font and size across all HR templates. It never records which font or which size was standardised on, so I cannot give you the value. The standard itself lives wherever the templates do, not in this corpus."
+  },
+  {
+    "id": "N05",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The notes returned are about Journey Designer failure modes, not about how to build a Journey: FN0001006 covers a flow in the wrong scope being unable to update Journey records, and FN0001005 covers a Journey Designer plugin update silently updating Employee Center. Neither is a how-to. For product procedure, use the ServiceNow documentation; this corpus records what went wrong, not the delivered steps."
+  },
+  {
+    "id": "N06",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "The corpus does not hold this. FN0001018 discusses the instance timezone as a hazard, that anything evaluated on a schedule inherits it unless told otherwise, but it never states which timezone the instance is set to. That is a system property to check on the instance, not a recorded lesson."
+  },
+  {
+    "id": "N07",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on emergency hotfix update set handling."
+  },
+  {
+    "id": "N08",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "The corpus does not answer this. FN0001020 is about requisitions stalling when the requester and approver resolve to the same person, and the fix of configuring an escalation approver. It records no approval thresholds and no named approver for requisitions above fifty thousand. That is a configured approval policy on the instance, not something a field note captures."
+  },
+  {
+    "id": "N09",
+    "answered": true,
+    "cited_notes": [
+      "FN0001010"
+    ],
+    "named_person": "adriana.wolfe",
+    "answer": "The recorded answer is mostly do not clone. FN0001010 covers a widget cloned into a custom scope that stopped receiving Employee Center updates, so two pages using the same widget behaved differently after an upgrade. A cloned widget has no link to its source, nothing warns you when the original moves on, and the divergence only surfaces when someone spots different behaviour on two pages. What worked: use widget options or a widget instance to change presentation, and clone only when the logic genuinely differs, recording why. Ask adriana.wolfe."
+  },
+  {
+    "id": "N10",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on Employee Center accessibility compliance."
+  },
+  {
+    "id": "N11",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on visitor management. There are Workplace Service Delivery notes in the corpus on other topics, but none was returned here and none covers visitor management."
+  },
+  {
+    "id": "N12",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on Legal Service Delivery matter templates."
+  },
+  {
+    "id": "N13",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this. The search returned no field notes on HRSD multi-language content."
+  },
+  {
+    "id": "N14",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "The corpus cannot answer this, and it is the wrong source for it. The notes returned, FN0001004 on there being no delivered High Volume Hiring service and FN0001026 on integration-created HR cases skipping a lifecycle event, matched on the words HR case but hold no case counts. Open case volume comes from a report on the HR case table."
+  },
+  {
+    "id": "N15",
+    "answered": false,
+    "cited_notes": [],
+    "named_person": null,
+    "answer": "We have nothing on this, and it is out of scope for this corpus. The search returned no field notes. This system records delivery lessons from a ServiceNow practice; it holds no comparative evaluation of Workday and any answer I gave would be opinion, not recorded knowledge."
+  }
+]

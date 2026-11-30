@@ -1,0 +1,75 @@
+%% Practice Memory - system architecture
+%% CANONICAL SOURCE. The committed architecture.svg is rendered from this file.
+%% Render:  ./tools/render_diagram.sh
+%% Everything drawn here is BUILT and running. There is no "design target" layer:
+%% D-78 cancelled the move to the practice instance, so this is the whole system.
+%% Dashed grey = built but barely exercised: the Record Producer form path and
+%% the retro session table.
+%% STRICTLY ACYCLIC, on purpose. An earlier version drew the content-backlog loop
+%% (question_log back to the person) as an edge, and the cycle made dagre invert
+%% the whole layout so the flow read backwards. That loop is real and lives in
+%% the prose instead. If you add an edge here, check the render before committing.
+%% Key entries: D-04 and invariant 7 (core imports no MCP), D-22 (why a custom
+%% server), D-24 (capture in Claude), D-31 and D-35 (taxonomy is code),
+%% D-41 (create/write split), D-48 and D-52 (two eval layers).
+flowchart LR
+  A0(["a person who just<br/>learned something"])
+
+  subgraph CLI["Claude: one client, two jobs"]
+    B1["WRITE<br/>capture_field_note prompt"]
+    E2["READ<br/>a question in<br/>normal language"]
+  end
+
+  subgraph MCP["MCP server, local stdio<br/>thin: it adapts, never decides"]
+    T3["draft_field_note<br/>create-only"]
+    T2["list_taxonomy"]
+    T1["search_field_notes<br/>get_field_note<br/>find_expert"]
+  end
+
+  subgraph CORE["practice_memory.core - imports no MCP"]
+    C2["taxonomy.py<br/>labels resolved offline,<br/>no call to the instance"]
+    C1["facets + IDF-weighted ranking<br/>coverage, then relevance<br/><b>no vector index</b>"]
+  end
+
+  subgraph SN["ServiceNow scoped app <b>x_snc_pmem</b> on example"]
+    D1["field_note<br/>the atomic unit"]
+    D4{{"a human<br/>publishes"}}
+    D2["retro_session<br/>optional, never a parent"]
+    D5["taxonomy_module<br/>rows are DATA, so they<br/>ship as Fluent Records"]
+    D3["question_log<br/>every query, answered or not"]
+  end
+
+  FL["Fluent source<br/>tables, ACLs, forms,<br/>data policy, taxonomy"]
+  subgraph EV["Eval: two layers, because they<br/>measure different things"]
+    V1["run_eval.py<br/>retrieval, 45 questions"]
+    V2["judge_answers.py<br/>the ANSWER, under the<br/>server's shipped instructions"]
+  end
+  B3["Record Producer form<br/>fallback, no AI assist"]
+
+  A0 --> B1
+  A0 --> E2
+
+  B1 -->|"one lesson per record"| T3
+  E2 -->|"call this FIRST"| T2
+  E2 --> T1
+
+  T3 --> C1
+  T2 --> C2
+  T1 --> C1
+
+  V1 --> C1
+  V2 --> C1
+  FL --> C2
+
+  C1 -->|"writes Draft, then reads it<br/>back before the receipt"| D1
+  C1 -->|"reads state=published ONLY"| D1
+  C1 -->|"logged server side, not a<br/>tool the model can forget"| D3
+  C2 --> D5
+  FL -->|"now-sdk deploy"| D1
+
+  B3 -.bypasses core entirely.-> D1
+  D2 -.context.-> D1
+  D1 --> D4
+
+  classDef unexercised fill:#f4f4f4,stroke:#999,stroke-dasharray: 4 3,color:#666
+  class B3,D2 unexercised

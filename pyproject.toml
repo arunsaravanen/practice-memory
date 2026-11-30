@@ -1,0 +1,23 @@
+[tool.pytest.ini_options]
+# Tests import `practice_memory` from the repo root. Without this, pytest only
+# finds it when launched from inside .venv with the cwd just so.
+pythonpath = ["."]
+testpaths = ["tests"]
+# Two live tests write permanent rows into the question log on `example`, and
+# there is no cleanup path: delete needs the curator role and the service
+# account has reader (D-41). Left on by default they made the content backlog
+# 87 percent test residue, which is invariant 5's table measuring the test suite
+# instead of real demand (D-62). Deselected here; run them deliberately with
+#     pytest -m writes_live
+addopts = '-m "not writes_live"'
+markers = [
+    "writes_live: writes rows to the live instance that cannot be deleted automatically",
+]
+
+[tool.ruff]
+# practice_memory/taxonomy.py is GENERATED from the Fluent source by
+# tools/generate_taxonomy.py, and `--check` fails when it drifts (D-35).
+# Formatting it breaks that contract: ruff rewrites the file into something the
+# generator does not emit, so the next --check reports the file as stale when
+# nothing about the taxonomy changed. The generator owns this file's bytes.
+extend-exclude = ["practice_memory/taxonomy.py"]

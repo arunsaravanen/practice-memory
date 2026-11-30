@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "practice-memory": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "practice_memory.server"],
+      "env": {
+        "PM_MODE": "live"
+      }
+    }
+  }
+}

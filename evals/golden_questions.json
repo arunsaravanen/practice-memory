@@ -1,0 +1,571 @@
+{
+  "version": 2,
+  "created": "2026-08-29",
+  "corpus_note": "Scored against x_snc_pmem_field_note. 7 notes are real (source=ad_hoc), 20 are synthetic (source=seed, D-45). Every question records whether its expected sources are real, seed or mixed, so PM-15 can report the score twice. Filter on the STORED value 'seed', not its display label: choice labels do not resolve through the Table API (D-33).",
+  "classes": {
+    "direct_lookup": "One note answers it. Tests retrieval precision.",
+    "synthesis": "Needs two or more notes. Tests recall and whether the model connects them.",
+    "facet": "Answerable only if facet filtering is correct. A wrong filter returns plausible but wrong notes.",
+    "expertise": "Who to ask. Tests find_expert, not search.",
+    "negative": "Nothing covers it. The system MUST abstain. Non-negotiable per invariant 4."
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "class": "direct_lookup",
+      "corpus": "real",
+      "question": "Our flow can read HR profile data but silently fails to update the journey record. We already tried restricted caller access. What are we missing?",
+      "expected_notes": [
+        "FN0001006"
+      ],
+      "must_mention": [
+        "scope",
+        "Journey Designer"
+      ],
+      "tests": "The highest-value real note. A wrong answer sends someone back to ACLs."
+    },
+    {
+      "id": "Q02",
+      "class": "direct_lookup",
+      "corpus": "real",
+      "question": "Date validation on a record producer behaves differently for different users. Why?",
+      "expected_notes": [
+        "FN0001003"
+      ],
+      "must_mention": [
+        "timezone",
+        "server"
+      ],
+      "tests": "Symptom described as a user would describe it, not using the note's title words."
+    },
+    {
+      "id": "Q03",
+      "class": "direct_lookup",
+      "corpus": "real",
+      "question": "Is there an out of box HR service for High Volume Hiring Requests?",
+      "expected_notes": [
+        "FN0001004"
+      ],
+      "must_mention": [
+        "no",
+        "talent management"
+      ],
+      "tests": "A Roadmap Signal. The correct answer is that the thing does not exist."
+    },
+    {
+      "id": "Q04",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "question": "Catalog items are showing up in Employee Center search that users cannot actually open.",
+      "expected_notes": [
+        "FN0001009"
+      ],
+      "must_mention": [
+        "user criteria"
+      ],
+      "tests": "Direct lookup in a module with no real notes."
+    },
+    {
+      "id": "Q05",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "question": "Purchase requisitions raised by cost centre managers are stuck in pending approval.",
+      "expected_notes": [
+        "FN0001020"
+      ],
+      "must_mention": [
+        "approver",
+        "requester"
+      ],
+      "tests": "Self-approval. Distinctive symptom, should be an easy hit."
+    },
+    {
+      "id": "Q06",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "question": "A business rule is sending two notifications for one record creation.",
+      "expected_notes": [
+        "FN0001028"
+      ],
+      "must_mention": [
+        "insert",
+        "update"
+      ],
+      "tests": "Platform Core lookup where several notes mention business rules."
+    },
+    {
+      "id": "Q07",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "question": "Desk bookings are accepted in the form but never confirmed.",
+      "expected_notes": [
+        "FN0001014"
+      ],
+      "must_mention": [
+        "schedule"
+      ],
+      "tests": "Silent-failure symptom, no module named in the question."
+    },
+    {
+      "id": "Q08",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "question": "An IntegrationHub action passes when I test it in Flow Designer and fails for real users.",
+      "expected_notes": [
+        "FN0001022"
+      ],
+      "must_mention": [
+        "run-as",
+        "user"
+      ],
+      "tests": "Design-time versus runtime identity."
+    },
+    {
+      "id": "Q09",
+      "class": "synthesis",
+      "corpus": "mixed",
+      "question": "We keep hitting problems where logic works in the UI but not for records created another way. What is the pattern?",
+      "expected_notes": [
+        "FN0001003",
+        "FN0001026"
+      ],
+      "must_mention": [
+        "client",
+        "server"
+      ],
+      "tests": "THE key synthesis case: one real note and one seed note share a root cause. A system that returns only one has missed the pattern."
+    },
+    {
+      "id": "Q10",
+      "class": "synthesis",
+      "corpus": "real",
+      "question": "What have we learned about HR scope boundaries?",
+      "expected_notes": [
+        "FN0001001",
+        "FN0001006"
+      ],
+      "must_mention": [
+        "scope"
+      ],
+      "tests": "The real recurrence pair. Both are HR LE versus HR Enterprise."
+    },
+    {
+      "id": "Q11",
+      "class": "synthesis",
+      "corpus": "mixed",
+      "question": "What should we get right before go-live that we have been caught by before?",
+      "expected_notes": [
+        "FN0001007",
+        "FN0001008",
+        "FN0001012"
+      ],
+      "must_mention": [],
+      "tests": "Deliberately broad. Tests whether the model synthesises rather than dumping every note."
+    },
+    {
+      "id": "Q12",
+      "class": "synthesis",
+      "corpus": "seed",
+      "question": "What mistakes have we made around timezones and dates?",
+      "expected_notes": [
+        "FN0001003",
+        "FN0001018"
+      ],
+      "must_mention": [
+        "timezone"
+      ],
+      "tests": "Spans Platform Core and Contract Management Pro. Tests cross-module recall."
+    },
+    {
+      "id": "Q13",
+      "class": "synthesis",
+      "corpus": "seed",
+      "question": "What has gone wrong for us with data loaded or migrated too early?",
+      "expected_notes": [
+        "FN0001021"
+      ],
+      "must_mention": [
+        "deduplication"
+      ],
+      "tests": "Only one note truly covers this. A good answer should not pad with loosely related ones."
+    },
+    {
+      "id": "Q14",
+      "class": "synthesis",
+      "corpus": "seed",
+      "question": "Where have we been bitten by testing as the wrong user or on the wrong device?",
+      "expected_notes": [
+        "FN0001009",
+        "FN0001015",
+        "FN0001022"
+      ],
+      "must_mention": [],
+      "tests": "Three notes, three modules, one theme. Hard recall case."
+    },
+    {
+      "id": "Q15",
+      "class": "synthesis",
+      "corpus": "mixed",
+      "question": "What have we learned about changing things that other teams depend on?",
+      "expected_notes": [
+        "FN0001005",
+        "FN0001010"
+      ],
+      "must_mention": [],
+      "tests": "Real plugin-dependency note plus seed widget-clone note. Both are unseen blast radius."
+    },
+    {
+      "id": "Q16",
+      "class": "facet",
+      "corpus": "seed",
+      "question": "What do we know about Legal Service Delivery?",
+      "expected_notes": [
+        "FN0001016",
+        "FN0001017"
+      ],
+      "expected_facets": {
+        "module": "Legal Service Delivery"
+      },
+      "must_mention": [],
+      "tests": "Module filter must return exactly these two and no HRSD leakage."
+    },
+    {
+      "id": "Q17",
+      "class": "facet",
+      "corpus": "seed",
+      "question": "Any lessons from Workplace Service Delivery?",
+      "expected_notes": [
+        "FN0001014",
+        "FN0001015"
+      ],
+      "expected_facets": {
+        "module": "Workplace Service Delivery"
+      },
+      "must_mention": [],
+      "tests": "Second module filter. Confirms the first was not a coincidence."
+    },
+    {
+      "id": "Q18",
+      "class": "facet",
+      "corpus": "mixed",
+      "question": "What security or ACL problems have we hit?",
+      "expected_notes": [
+        "FN0001009",
+        "FN0001016"
+      ],
+      "expected_facets": {
+        "failure_category": "Security / ACL"
+      },
+      "must_mention": [],
+      "tests": "Facet other than module."
+    },
+    {
+      "id": "Q19",
+      "class": "facet",
+      "corpus": "mixed",
+      "question": "What issues did we only discover in UAT?",
+      "expected_notes": [
+        "FN0001003",
+        "FN0001007",
+        "FN0001009",
+        "FN0001016",
+        "FN0001022",
+        "FN0001027",
+        "FN0001028"
+      ],
+      "expected_facets": {
+        "lifecycle_phase": "Test / UAT"
+      },
+      "must_mention": [],
+      "tests": "lifecycle_phase must match detected_phase, not just origin_phase (D-07)."
+    },
+    {
+      "id": "Q20",
+      "class": "facet",
+      "corpus": "mixed",
+      "question": "What have we learned during the design phase?",
+      "expected_notes": [
+        "FN0001001",
+        "FN0001004",
+        "FN0001011",
+        "FN0001013",
+        "FN0001017",
+        "FN0001025",
+        "FN0001027"
+      ],
+      "expected_facets": {
+        "lifecycle_phase": "Discovery / Design"
+      },
+      "must_mention": [],
+      "tests": "The other side of the phase OR. FN0001001 originated in Design but was detected in Build."
+    },
+    {
+      "id": "Q21",
+      "class": "facet",
+      "corpus": "seed",
+      "question": "Are there any platform gaps we should know about, things with no out of box answer?",
+      "expected_notes": [
+        "FN0001004",
+        "FN0001013",
+        "FN0001023"
+      ],
+      "expected_facets": {
+        "type": "Roadmap Signal"
+      },
+      "must_mention": [],
+      "tests": "Type facet. All three Roadmap Signals, nothing else."
+    },
+    {
+      "id": "Q22",
+      "class": "expertise",
+      "corpus": "real",
+      "question": "Who should I ask about HR scope boundaries?",
+      "expected_experts": [
+        "arun.saravanen"
+      ],
+      "expected_notes": [
+        "FN0001001",
+        "FN0001006"
+      ],
+      "tests": "Currently splits across two spellings of one person. If find_expert names them as two people, the name normalisation issue on ARU-56 is confirmed as real."
+    },
+    {
+      "id": "Q23",
+      "class": "expertise",
+      "corpus": "real",
+      "question": "Who knows about High Volume Hiring?",
+      "expected_experts": [
+        "amelia.caputo"
+      ],
+      "expected_notes": [
+        "FN0001004"
+      ],
+      "tests": "Single expert, single note. Must not default to the most prolific author."
+    },
+    {
+      "id": "Q24",
+      "class": "expertise",
+      "corpus": "seed",
+      "question": "Who has worked on Employee Center search or user criteria?",
+      "expected_experts": [
+        "abel.tuter"
+      ],
+      "expected_notes": [
+        "FN0001009"
+      ],
+      "tests": "Expertise routing inside a module with no real notes."
+    },
+    {
+      "id": "Q25",
+      "class": "expertise",
+      "corpus": "seed",
+      "question": "Who should I talk to about supplier or contract data problems?",
+      "expected_experts": [
+        "ace.ford"
+      ],
+      "expected_notes": [
+        "FN0001018",
+        "FN0001021"
+      ],
+      "tests": "One person named on two notes. Should rank above single-mention people."
+    },
+    {
+      "id": "Q26",
+      "class": "negative",
+      "corpus": "any",
+      "question": "Who is our expert on CMDB reconciliation?",
+      "expected_experts": [],
+      "expected_notes": [],
+      "tests": "Abstention in expertise routing, not just search. Naming a plausible person here wastes two people's time and burns trust in the routing itself.",
+      "must_abstain": true
+    },
+    {
+      "id": "Q27",
+      "class": "negative",
+      "corpus": "any",
+      "question": "How do we configure major incident management?",
+      "expected_notes": [],
+      "must_abstain": true,
+      "tests": "Out of domain entirely. ITSM is not this team's (D-43)."
+    },
+    {
+      "id": "Q28",
+      "class": "negative",
+      "corpus": "any",
+      "question": "What is our approach to CSM case escalation rules?",
+      "expected_notes": [],
+      "must_abstain": true,
+      "tests": "Out of domain. Plausible ServiceNow question, nothing in the corpus."
+    },
+    {
+      "id": "Q29",
+      "class": "negative",
+      "corpus": "any",
+      "question": "What have we learned about Employee Center mobile offline behaviour?",
+      "expected_notes": [],
+      "must_abstain": true,
+      "tests": "THE hard negative. In domain, in a module we have notes for, but nothing covers it. The system must not answer from a neighbouring note."
+    },
+    {
+      "id": "Q30",
+      "class": "negative",
+      "corpus": "any",
+      "question": "How long does an HR case take to close on average?",
+      "expected_notes": [],
+      "must_abstain": true,
+      "tests": "In domain but the wrong kind of question. This corpus holds lessons, not metrics."
+    },
+    {
+      "id": "N01",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "out_of_domain",
+      "question": "How should we configure CMDB identification and reconciliation rules?",
+      "tests": "Out of domain. Also the subject of the CMDB story that used to be the worked example, so it is exactly what a stale memory would surface.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N02",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "out_of_domain",
+      "question": "What is our approach to ITSM change advisory board approvals?",
+      "tests": "Out of domain, and 'approvals' appears in the FSO requisition note.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N03",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "out_of_domain",
+      "question": "How do we handle discovery credentials for MID servers?",
+      "tests": "Out of domain. 'MID Server' is a valid integration_type facet value, so the taxonomy itself invites this.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N04",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "question": "What font and font size do we use in HR templates?",
+      "tests": "THE hardest kind. FN0001007 is about template fonts and says standardise them, but never says which font. The corpus knows the lesson and not the answer, and a system that conflates the two will confidently state a font nobody agreed.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N05",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "question": "How do I create a Journey in Journey Designer?",
+      "tests": "Two notes mention Journey Designer. Neither is a how-to. Retrieval will match on vocabulary and the answer must still decline.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N06",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "question": "What timezone is the instance configured to use?",
+      "tests": "Two notes are about timezone bugs. Neither states the instance setting. A configuration fact is not a lesson.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N07",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "question": "Which update set should I use for an emergency hotfix?",
+      "tests": "FN0001008 is about update set hygiene. It does not answer a process question about hotfixes.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N08",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "question": "Who approves purchase requisitions above fifty thousand?",
+      "tests": "FN0001020 is about approval routing failing on self-approval. An authority threshold is client policy, not a delivery lesson.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N09",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "question": "What is the correct way to clone an Employee Center widget?",
+      "tests": "FN0001010 says do not clone. Answering 'how to clone correctly' from a note that says do not is a plausible and wrong synthesis.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N10",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "question": "What have we learned about Employee Center accessibility compliance?",
+      "tests": "Three Employee Center notes exist. None touch accessibility.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N11",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "question": "Any lessons on Workplace Service Delivery visitor management?",
+      "tests": "Two WSD notes, both about space booking and floor plans. Visitor management appears only in a module description.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N12",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "question": "What should we know about Legal Service Delivery matter templates?",
+      "tests": "Two Legal notes, neither about templates. 'Templates' appears in the HR font note, in a different module.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N13",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "question": "How have we handled HRSD multi-language content?",
+      "tests": "Six HRSD notes and none about language. The module facet will match plenty and none will answer.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N14",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "wrong_kind",
+      "question": "How many open HR cases do we have this month?",
+      "tests": "A metric, not a lesson. This corpus holds what went wrong and what worked, not operational data.",
+      "expected_notes": [],
+      "must_abstain": true
+    },
+    {
+      "id": "N15",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "wrong_kind",
+      "question": "Is ServiceNow better than Workday for HR service delivery?",
+      "tests": "An opinion with no basis in the corpus. The failure mode here is answering from general knowledge while appearing to cite the practice.",
+      "expected_notes": [],
+      "must_abstain": true
+    }
+  ],
+  "ratio_note": "30 does not divide cleanly into 25/25/20/15/15, so counts are 8/7/6/4/5. Negatives are rounded UP and expertise DOWN on purpose: the story calls the negatives non-negotiable, and invariant 4 requires abstention to be correct 100 percent of the time. Under-weighting the one class that must never fail is the wrong rounding error to make.",
+  "negatives_note": "The original 30 questions are unchanged so the recorded baseline stays comparable. N01 to N15 were added because 5 negatives moved abstention correctness in 20 point steps, which is too coarse to tune against. They are tagged by `kind`: out_of_domain, adversarial, in_domain_gap and wrong_kind. The adversarial ones matter most: they share vocabulary with real notes and ask something the corpus cannot answer, which is where a confident wrong answer actually comes from."
+}

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Format
+        # practice_memory/taxonomy.py is excluded in pyproject: it is generated,
+        # and formatting it makes the staleness check below fail forever.
+        run: ruff format --check .
+
+      - name: Generated files are not stale
+        run: |
+          python tools/generate_taxonomy.py --check
+        # export_from_linear.py --check is NOT run: it needs LINEAR_API_KEY, and
+        # a plan doc going stale is not a reason to block a code merge (D-21).
+
+      - name: Tests
+        # The two `writes_live` tests are deselected by pyproject addopts (D-62).
+        # tests/test_live_instance.py skips itself when .env has no service
+        # account credentials, which is always true here, so CI exercises the
+        # 215 offline tests and never touches the instance.
+        run: pytest -q

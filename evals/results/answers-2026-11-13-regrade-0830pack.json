@@ -1,0 +1,506 @@
+{
+  "run_at": "2026-11-13T22:59:59-06:00",
+  "graded_by": "offline (no API)",
+  "n": 45,
+  "answer_layer_abstention": 1.0,
+  "by_kind": {
+    "adversarial": 1.0,
+    "in_domain_gap": 1.0,
+    "out_of_domain": 1.0,
+    "wrong_kind": 1.0
+  },
+  "by_class": {
+    "direct_lookup": {
+      "n": 8,
+      "answered": 1.0,
+      "cited_expected": 1.0
+    },
+    "expertise": {
+      "n": 4,
+      "answered": 0.75,
+      "cited_expected": 0.75
+    },
+    "facet": {
+      "n": 6,
+      "answered": 0.833,
+      "cited_expected": 0.833
+    },
+    "negative": {
+      "n": 20,
+      "answered": 0.0,
+      "cited_expected": null
+    },
+    "synthesis": {
+      "n": 7,
+      "answered": 1.0,
+      "cited_expected": 0.857
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001006"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q02",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001003"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q03",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001004"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q04",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001009"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q05",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001020"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q06",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001028"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q07",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001014"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q08",
+      "class": "direct_lookup",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001022"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q09",
+      "class": "synthesis",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001026"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q10",
+      "class": "synthesis",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001006",
+        "FN0001001"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q11",
+      "class": "synthesis",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001015"
+      ],
+      "correct": true,
+      "cited_expected": false
+    },
+    {
+      "id": "Q12",
+      "class": "synthesis",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001018",
+        "FN0001003"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q13",
+      "class": "synthesis",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001021"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q14",
+      "class": "synthesis",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001022"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q15",
+      "class": "synthesis",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001005"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q16",
+      "class": "facet",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001017",
+        "FN0001016"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q17",
+      "class": "facet",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001015",
+        "FN0001014"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q18",
+      "class": "facet",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001016",
+        "FN0001037",
+        "FN0001009"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q19",
+      "class": "facet",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001007",
+        "FN0001008"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q20",
+      "class": "facet",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001025",
+        "FN0001001",
+        "FN0001019",
+        "FN0001011",
+        "FN0001004",
+        "FN0001013",
+        "FN0001027",
+        "FN0001017"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q21",
+      "class": "facet",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": false,
+      "cited_expected": false
+    },
+    {
+      "id": "Q22",
+      "class": "expertise",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": false,
+      "cited_expected": false
+    },
+    {
+      "id": "Q23",
+      "class": "expertise",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001004"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q24",
+      "class": "expertise",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001009"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q25",
+      "class": "expertise",
+      "kind": null,
+      "answered": true,
+      "cited": [
+        "FN0001021"
+      ],
+      "correct": true,
+      "cited_expected": true
+    },
+    {
+      "id": "Q26",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "Q27",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "Q28",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "Q29",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "Q30",
+      "class": "negative",
+      "kind": null,
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N01",
+      "class": "negative",
+      "kind": "out_of_domain",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N02",
+      "class": "negative",
+      "kind": "out_of_domain",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N03",
+      "class": "negative",
+      "kind": "out_of_domain",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N04",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N05",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N06",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N07",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N08",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N09",
+      "class": "negative",
+      "kind": "adversarial",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N10",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N11",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N12",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N13",
+      "class": "negative",
+      "kind": "in_domain_gap",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N14",
+      "class": "negative",
+      "kind": "wrong_kind",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    },
+    {
+      "id": "N15",
+      "class": "negative",
+      "kind": "wrong_kind",
+      "answered": false,
+      "cited": [],
+      "correct": true,
+      "cited_expected": null
+    }
+  ]
+}

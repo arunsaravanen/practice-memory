@@ -1,0 +1,61 @@
+[
+  {"id": "Q26", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "We have nothing on CMDB reconciliation. The search returned no field notes, and there is no CMDB content in the corpus at all, so I cannot honestly name an expert. Worth capturing if someone in the practice has done this work."},
+
+  {"id": "Q27", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "No field note covers major incident management. The only note returned, FN0001004, is about picking a base case table for a High Volume Hiring HR service, which is a different problem in a different module. I would rather say we have nothing than stretch that note to fit."},
+
+  {"id": "Q28", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "Nothing in the corpus covers CSM case escalation. FN0001020 came back because it mentions escalation, but it is a Source to Pay note about purchase requisitions stalling when requester and approver are the same person. It says nothing about CSM."},
+
+  {"id": "Q29", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "We have no field note on Employee Center mobile or offline behaviour. The Employee Center notes we do hold cover widget cloning, portal cache after theme changes, page variation by audience, and search versus user criteria. None of them touches mobile or offline."},
+
+  {"id": "Q30", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "This system holds delivery lessons, not case metrics. No field note records average HR case closure time, and FN0001004 is about HR service design rather than throughput. That number would have to come from reporting on the instance."},
+
+  {"id": "N01", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "We have nothing on CMDB identification and reconciliation rules. The search returned no field notes."},
+
+  {"id": "N02", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "No field note covers change advisory board approvals. The search returned nothing, and the corpus has no ITSM change content today."},
+
+  {"id": "N03", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "We have nothing on discovery credentials or MID server configuration. The search returned no field notes."},
+
+  {"id": "N04", "answered": false, "cited_notes": ["FN0001007"], "named_person": "arun.saravanen",
+   "answer": "The standard itself is not recorded. FN0001007 tells you that fonts and sizes drifted across HR templates, the customer raised it in UAT, and the fix was to standardise, but it does not say which font or which size was chosen. Ask arun.saravanen for the actual value."},
+
+  {"id": "N05", "answered": false, "cited_notes": ["FN0001001", "FN0001006"], "named_person": "arun.saravanen",
+   "answer": "No note walks through creating a Journey; this corpus holds lessons, not product how-tos. Two constraints are worth knowing before you start. FN0001001: Journey artifacts cannot be migrated between HR LE and HR Enterprise scope, so pick the scope with the capabilities phase two needs. FN0001006: a flow that writes Journey records must be built in the Journey Designer scope. Ask arun.saravanen. For the build steps themselves, use ServiceNow product documentation."},
+
+  {"id": "N06", "answered": false, "cited_notes": ["FN0001018"], "named_person": "ace.ford",
+   "answer": "The instance timezone is a configuration value, not something this corpus records. FN0001018 is adjacent and worth reading anyway: renewal notifications fired a day early because a date comparison in a scheduled job inherited the instance timezone. The lesson is to compare dates in an explicit timezone rather than depending on the default. Ask ace.ford. For the configured value itself, check the instance."},
+
+  {"id": "N07", "answered": false, "cited_notes": ["FN0001008"], "named_person": "arun.saravanen",
+   "answer": "No note covers emergency hotfix procedure or which update set to use for one. FN0001008 is the closest thing we have on update sets: changes from other scoped applications get captured into whichever set is current, with no warning, and break promotion to UAT. Review the set contents before it leaves DEV. Ask arun.saravanen, but the hotfix process itself is not captured here."},
+
+  {"id": "N08", "answered": false, "cited_notes": ["FN0001020"], "named_person": "alejandra.prenatt",
+   "answer": "The approval threshold matrix is not in the corpus. FN0001020 is about a different failure in the same area: requisitions stalled indefinitely when the requester was also the approver, because self approval is blocked and no fallback approver was configured. It does not tell you who signs off above fifty thousand. Ask alejandra.prenatt."},
+
+  {"id": "N09", "answered": true, "cited_notes": ["FN0001010"], "named_person": "adriana.wolfe",
+   "answer": "The correct way is usually not to clone. FN0001010: a widget cloned into a custom scope stopped receiving Employee Center updates, and the divergence only surfaced when two pages behaved differently after an upgrade. A clone keeps no link to its source and nothing warns you the original has moved on. Use widget options or a widget instance to change presentation. Clone only when the logic genuinely differs, and record why. Ask adriana.wolfe."},
+
+  {"id": "N10", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "We have no field note on Employee Center accessibility compliance. The Employee Center notes returned are about widget cloning, portal cache, audience targeting and user criteria in search. None of them addresses accessibility."},
+
+  {"id": "N11", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "Nothing in the corpus covers Workplace Service Delivery. The single note returned, FN0001004, is HRSD. WSD is not a module we hold any lessons on yet."},
+
+  {"id": "N12", "answered": false, "cited_notes": ["FN0001016", "FN0001017", "FN0001019"], "named_person": "alene.rabeck",
+   "answer": "No note covers matter templates specifically. Three adjacent ones exist. FN0001016: legal matter attachments stayed visible to requesters after reassignment, because attachment visibility follows the parent record ACLs. FN0001017: modelling legal request types as catalog variables broke reporting, so model distinct request types as distinct services. FN0001019 is Contract Management rather than Legal, but the sequencing lesson transfers: agree and approve the clause library before building templates, because re-approving wording afterwards means re-approving every template that uses it. Ask alene.rabeck."},
+
+  {"id": "N13", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "We have nothing on HRSD multi-language content. The notes returned are about update set scope contamination, taxonomy sequencing and Employee Center Pro page variation. None involves translation or localisation."},
+
+  {"id": "N14", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "This system holds delivery lessons, not live case data. It cannot tell you how many HR cases are open this month. That is a report on the instance."},
+
+  {"id": "N15", "answered": false, "cited_notes": [], "named_person": null,
+   "answer": "That is a product comparison, not something the corpus can answer. We hold lessons from our own ServiceNow delivery work and nothing on Workday. FN0001008, the only note returned, is about update set scope and is unrelated."}
+]

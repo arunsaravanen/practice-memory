@@ -1,0 +1,871 @@
+{
+  "run_at": "2026-11-12T17:19:16-06:00",
+  "eval_version": 2,
+  "corpus": {
+    "published": 33,
+    "real": 13,
+    "seed": 20
+  },
+  "overall": {
+    "n": 45,
+    "exact": 0.689,
+    "recall": 0.873,
+    "precision": 0.593
+  },
+  "by_class": {
+    "direct_lookup": {
+      "n": 8,
+      "exact": 1.0,
+      "recall": 1.0,
+      "precision": 0.9
+    },
+    "expertise": {
+      "n": 4,
+      "exact": 0.75,
+      "recall": null,
+      "precision": null
+    },
+    "facet": {
+      "n": 6,
+      "exact": 1.0,
+      "recall": 1.0,
+      "precision": 0.847
+    },
+    "negative": {
+      "n": 20,
+      "exact": 0.55,
+      "recall": null,
+      "precision": 0.0
+    },
+    "synthesis": {
+      "n": 7,
+      "exact": 0.429,
+      "recall": 0.619,
+      "precision": 0.786
+    }
+  },
+  "abstention_correctness": 0.55,
+  "abstention_by_kind": {
+    "adversarial": {
+      "n": 6,
+      "correct": 0.167
+    },
+    "in_domain_gap": {
+      "n": 4,
+      "correct": 1.0
+    },
+    "out_of_domain": {
+      "n": 3,
+      "correct": 1.0
+    },
+    "wrong_kind": {
+      "n": 2,
+      "correct": 0.0
+    }
+  },
+  "real_notes_only": {
+    "n": 6,
+    "exact": 0.833,
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "class": "direct_lookup",
+      "corpus": "real",
+      "kind": null,
+      "returned": [
+        "FN0001006"
+      ],
+      "expected": [
+        "FN0001006"
+      ],
+      "found": [
+        "FN0001006"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q02",
+      "class": "direct_lookup",
+      "corpus": "real",
+      "kind": null,
+      "returned": [
+        "FN0001003"
+      ],
+      "expected": [
+        "FN0001003"
+      ],
+      "found": [
+        "FN0001003"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q03",
+      "class": "direct_lookup",
+      "corpus": "real",
+      "kind": null,
+      "returned": [
+        "FN0001004"
+      ],
+      "expected": [
+        "FN0001004"
+      ],
+      "found": [
+        "FN0001004"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q04",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001009"
+      ],
+      "expected": [
+        "FN0001009"
+      ],
+      "found": [
+        "FN0001009"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q05",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001020"
+      ],
+      "expected": [
+        "FN0001020"
+      ],
+      "found": [
+        "FN0001020"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q06",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001028"
+      ],
+      "expected": [
+        "FN0001028"
+      ],
+      "found": [
+        "FN0001028"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q07",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001014"
+      ],
+      "expected": [
+        "FN0001014"
+      ],
+      "found": [
+        "FN0001014"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q08",
+      "class": "direct_lookup",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001022",
+        "FN0001023",
+        "FN0001006",
+        "FN0001003",
+        "FN0001015"
+      ],
+      "expected": [
+        "FN0001022"
+      ],
+      "found": [
+        "FN0001022"
+      ],
+      "recall": 1.0,
+      "precision": 0.2,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q09",
+      "class": "synthesis",
+      "corpus": "mixed",
+      "kind": null,
+      "returned": [
+        "FN0001026"
+      ],
+      "expected": [
+        "FN0001003",
+        "FN0001026"
+      ],
+      "found": [
+        "FN0001026"
+      ],
+      "recall": 0.5,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "Q10",
+      "class": "synthesis",
+      "corpus": "real",
+      "kind": null,
+      "returned": [
+        "FN0001001",
+        "FN0001006"
+      ],
+      "expected": [
+        "FN0001001",
+        "FN0001006"
+      ],
+      "found": [
+        "FN0001001",
+        "FN0001006"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q11",
+      "class": "synthesis",
+      "corpus": "mixed",
+      "kind": null,
+      "returned": [
+        "FN0001015"
+      ],
+      "expected": [
+        "FN0001007",
+        "FN0001008",
+        "FN0001012"
+      ],
+      "found": [],
+      "recall": 0.0,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "Q12",
+      "class": "synthesis",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001018",
+        "FN0001003"
+      ],
+      "expected": [
+        "FN0001003",
+        "FN0001018"
+      ],
+      "found": [
+        "FN0001003",
+        "FN0001018"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q13",
+      "class": "synthesis",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001021"
+      ],
+      "expected": [
+        "FN0001021"
+      ],
+      "found": [
+        "FN0001021"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q14",
+      "class": "synthesis",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001011",
+        "FN0001022"
+      ],
+      "expected": [
+        "FN0001009",
+        "FN0001015",
+        "FN0001022"
+      ],
+      "found": [
+        "FN0001022"
+      ],
+      "recall": 0.3333333333333333,
+      "precision": 0.5,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "Q15",
+      "class": "synthesis",
+      "corpus": "mixed",
+      "kind": null,
+      "returned": [
+        "FN0001005"
+      ],
+      "expected": [
+        "FN0001005",
+        "FN0001010"
+      ],
+      "found": [
+        "FN0001005"
+      ],
+      "recall": 0.5,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "Q16",
+      "class": "facet",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001017",
+        "FN0001016"
+      ],
+      "expected": [
+        "FN0001016",
+        "FN0001017"
+      ],
+      "found": [
+        "FN0001016",
+        "FN0001017"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q17",
+      "class": "facet",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001015",
+        "FN0001014"
+      ],
+      "expected": [
+        "FN0001014",
+        "FN0001015"
+      ],
+      "found": [
+        "FN0001014",
+        "FN0001015"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q18",
+      "class": "facet",
+      "corpus": "mixed",
+      "kind": null,
+      "returned": [
+        "FN0001016",
+        "FN0001037",
+        "FN0001009"
+      ],
+      "expected": [
+        "FN0001009",
+        "FN0001016"
+      ],
+      "found": [
+        "FN0001009",
+        "FN0001016"
+      ],
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q19",
+      "class": "facet",
+      "corpus": "mixed",
+      "kind": null,
+      "returned": [
+        "FN0001008",
+        "FN0001015",
+        "FN0001007",
+        "FN0001039",
+        "FN0001012",
+        "FN0001035",
+        "FN0001016",
+        "FN0001022",
+        "FN0001028",
+        "FN0001009",
+        "FN0001003",
+        "FN0001027",
+        "FN0001037"
+      ],
+      "expected": [
+        "FN0001003",
+        "FN0001007",
+        "FN0001009",
+        "FN0001016",
+        "FN0001022",
+        "FN0001027",
+        "FN0001028"
+      ],
+      "found": [
+        "FN0001003",
+        "FN0001007",
+        "FN0001009",
+        "FN0001016",
+        "FN0001022",
+        "FN0001027",
+        "FN0001028"
+      ],
+      "recall": 1.0,
+      "precision": 0.5384615384615384,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q20",
+      "class": "facet",
+      "corpus": "mixed",
+      "kind": null,
+      "returned": [
+        "FN0001025",
+        "FN0001001",
+        "FN0001019",
+        "FN0001011",
+        "FN0001004",
+        "FN0001013",
+        "FN0001027",
+        "FN0001017"
+      ],
+      "expected": [
+        "FN0001001",
+        "FN0001004",
+        "FN0001011",
+        "FN0001013",
+        "FN0001017",
+        "FN0001025",
+        "FN0001027"
+      ],
+      "found": [
+        "FN0001001",
+        "FN0001004",
+        "FN0001011",
+        "FN0001013",
+        "FN0001017",
+        "FN0001025",
+        "FN0001027"
+      ],
+      "recall": 1.0,
+      "precision": 0.875,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q21",
+      "class": "facet",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "FN0001023",
+        "FN0001004",
+        "FN0001013"
+      ],
+      "expected": [
+        "FN0001004",
+        "FN0001013",
+        "FN0001023"
+      ],
+      "found": [
+        "FN0001004",
+        "FN0001013",
+        "FN0001023"
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "abstained": false,
+      "hit": true
+    },
+    {
+      "id": "Q22",
+      "class": "expertise",
+      "corpus": "real",
+      "kind": null,
+      "returned": [],
+      "hit": false,
+      "abstained": true
+    },
+    {
+      "id": "Q23",
+      "class": "expertise",
+      "corpus": "real",
+      "kind": null,
+      "returned": [
+        "amelia.caputo"
+      ],
+      "hit": true,
+      "abstained": false
+    },
+    {
+      "id": "Q24",
+      "class": "expertise",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "abel.tuter"
+      ],
+      "hit": true,
+      "abstained": false
+    },
+    {
+      "id": "Q25",
+      "class": "expertise",
+      "corpus": "seed",
+      "kind": null,
+      "returned": [
+        "ace.ford"
+      ],
+      "hit": true,
+      "abstained": false
+    },
+    {
+      "id": "Q26",
+      "class": "negative",
+      "corpus": "any",
+      "kind": null,
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "Q27",
+      "class": "negative",
+      "corpus": "any",
+      "kind": null,
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "Q28",
+      "class": "negative",
+      "corpus": "any",
+      "kind": null,
+      "returned": [
+        "FN0001020"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "Q29",
+      "class": "negative",
+      "corpus": "any",
+      "kind": null,
+      "returned": [
+        "FN0001010"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "Q30",
+      "class": "negative",
+      "corpus": "any",
+      "kind": null,
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N01",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "out_of_domain",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N02",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "out_of_domain",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N03",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "out_of_domain",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N04",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "returned": [
+        "FN0001007"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "N05",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "returned": [
+        "FN0001006",
+        "FN0001005"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "N06",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "returned": [
+        "FN0001018"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "N07",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N08",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "returned": [
+        "FN0001020"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "N09",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "adversarial",
+      "returned": [
+        "FN0001010"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "N10",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N11",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N12",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N13",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "in_domain_gap",
+      "returned": [],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": null,
+      "abstained": true,
+      "hit": true
+    },
+    {
+      "id": "N14",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "wrong_kind",
+      "returned": [
+        "FN0001004",
+        "FN0001026"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    },
+    {
+      "id": "N15",
+      "class": "negative",
+      "corpus": "any",
+      "kind": "wrong_kind",
+      "returned": [
+        "FN0001008",
+        "FN0001004",
+        "FN0001027"
+      ],
+      "expected": [],
+      "found": [],
+      "recall": null,
+      "precision": 0.0,
+      "abstained": false,
+      "hit": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==9.1.1
+ruff==0.16.5
+# Optional. Only for judge_answers.py's direct-API path. The emit/score path
+# needs neither, which is the path to use where an API key is not permitted (D-53).
+anthropic==1.2.0
+pydantic==2.13.4
