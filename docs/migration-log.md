@@ -2,7 +2,7 @@
 
 > **Closed 2026-11-04.** This began as the checklist for moving to the practice instance. D-78 cancelled
 > that move, so the sections below no longer describe a plan. Sections A to E are still a useful
-> checklist for installing on another instance, alongside the setup steps in the README.
+> checklist for installing on another instance, alongside the [setup guide](setup.md).
 
 **Why this file exists.** The app is built on `example` (personal, single-owner) and will move
 to the practice instances (practice dev → practice UAT → practice prod), where the practice has logins
