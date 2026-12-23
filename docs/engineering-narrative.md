@@ -300,7 +300,7 @@ is off.
 mode. A confident wrong answer kills adoption permanently.
 
 **Rejected: scoring abstention at the retrieval layer,** which is what the first harness did and
-what the numbers were reported as for two weeks.
+what the first numbers reported.
 
 **The error.** The retrieval harness scores a negative as correct when retrieval returns **zero
 notes**. Invariant 4 is about the *answer*. Retrieval handing back three marginal notes and the
@@ -479,7 +479,7 @@ of 3 correct notes scores zero at retrieval and produces a good answer.
 on system quality, not an estimate of it. Before optimising retrieval, check what the answer layer
 already recovers.
 
-**What it cost:** two weeks of treating a healthy subsystem as the problem. The second occurrence
+**What it cost:** treating a healthy subsystem as the problem, twice. The second occurrence
 is the damning one, because the lesson had already been written down once.
 
 ## 3. A form path no test had ever taken
