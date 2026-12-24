@@ -33,7 +33,7 @@ The live plan is `docs/phase1-stories.md`.
 
 | Constraint | Detail |
 |---|---|
-| Store | ServiceNow scoped app on `example.service-now.com`, and it stays there. **The move to the practice instance is cancelled (D-78).** It is Arun's internal employee instance (D-18, D-83) and can suspend, so `data/corpus.json` is the durable copy of the corpus (PM-31) |
+| Store | ServiceNow scoped app on `example.service-now.com`, and it stays there. **The move to the practice instance is cancelled (D-78).** It is a private non-production instance that only Arun uses (D-18, D-83) and can suspend, so `data/corpus.json` is the durable copy of the corpus (PM-31) |
 | Consume | Custom MCP server, local stdio. Upheld over the ServiceNow Action Fabric connector, which needs a Now Assist SKU per user (D-22). The remote org connector question is void with no second instance and one user |
 | Data | Client names permitted, ACL restricted to the practice. The restriction now also covers the repo export and anything published (PM-31, PM-42) |
 | Domain | Single ServiceNow delivery practice |
@@ -143,7 +143,7 @@ done, M5 closed with PM-18 cancelled, M7 and M8 are built. Target: end of Novemb
 3. FN0001042, the restore probe, deleted.
 4. Whether the question log and retro session tables were emptied by hand: **the owner does not
    remember.** It stays unexplained, and is recorded as such (D-87).
-5. Publishing: **public, as a fresh repo** keeping all 33 notes, with the colleague's name and the
+5. Publishing: **public, as a fresh repo** keeping all 33 notes, with one contact's name and the
    instance name replaced (D-87). This repo becomes `practice-memory-private`.
 6. Q21 graded blind (D-86).
 7. FN0001001 corrected, re-run and regraded (D-87).

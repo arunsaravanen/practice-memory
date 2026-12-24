@@ -112,9 +112,9 @@ nature of the `example` instance. That unknown is currently spread across six is
 than isolated in one. See D-11.
 
 **D-18 · `example` is the dev instance. A second instance is the real home** · 2026-08-27
-Answers open question 1. `example` is Arun's internal employee instance: he is the sole owner
-and no one else has access. It is the working, testing and demo instance. The app will be moved
-to a similar instance that team members can use, and that one is the eventual home.
+Answers open question 1. `example` is a private non-production instance: Arun is the only
+user and no one else has access. It is the working, testing and demo instance. The app will be
+moved to a similar instance that team members can use, and that one is the eventual home.
 *Consequences:*
 - The contribution model in Phase 1 is single author. Teammates cannot write field notes into
   `example` because they cannot log in. PM-13 already assumed this ("from your own delivery
@@ -1499,11 +1499,11 @@ a second instance,** so the install path itself is unproven.
 *Also fixed for a stranger:* `.mcp.json` held absolute paths from one laptop, `.env.example` showed a
 URL the client could not use, dependencies were unpinned, and there was no licence (MIT now).
 *Correction.* D-78, D-79 and several documents called `example` a Personal Developer Instance. D-18
-records it as Arun's internal employee instance. The behaviour observed is the same: it suspended
-until an extension was requested. Those entries stand as written, because this log is append only.
-*Publication is a separate decision.* The repo stays private. Seven notes come from real delivery
-work, so a public version needs a clean repo without them, and the owner's call on what the employer
-allows.
+records it as a private non-production instance that only Arun uses. The behaviour observed is the
+same: it suspended until an extension was requested. Those entries stand as written, because this
+log is append only.
+*Publication is a separate decision.* The repo stays private. Seven notes draw on Arun's own
+project experience, so a public version needs a clean repo without them, and the owner's approval.
 
 **D-84 · Closing measurement. 44 of 45 graded answers carry over, and Q21 awaits a grader** ·
 2026-11-04
@@ -1594,10 +1594,10 @@ not remember**, so that stays unexplained rather than guessed.
 *Publication, superseding the open half of D-83.* **Public, as a fresh repository** with one clean
 starting commit; this one is renamed `practice-memory-private` and kept as the archive. A fresh history
 was chosen over scrubbing 102 commits because anything a scrub misses stays visible. **All 33 notes
-stay.** D-83 assumed the seven delivery notes had to go; reading them showed no client names, and
+stay.** D-83 assumed the seven project notes had to go; reading them showed no client names, and
 `client` is empty on all 33. Two details are replaced in the public copy: one contact username, which is not
-a user on the instance and so is most likely a real colleague, and the instance name. Keeping the notes
-is the owner's call about what the employer allows, made on 2026-11-12.
+a user on the instance and so is most likely a real person, and the instance name. Keeping the notes
+was the owner's decision, made on 2026-11-12.
 
 **D-88 · N09's 95 percent is an instrument limit, now demonstrated rather than argued. The `refuted`
 verdict state stays unbuilt** · 2026-11-13
@@ -1634,3 +1634,8 @@ expertise figure.
 `answers-2026-11-13-regrade-0830pack.json`, named for the pack they grade rather than the day they
 were scored, because an `answers-2026-11-13.json` beside the 11-12 closing file would read as a newer
 closing number.
+
+**D-89 · D-18, D-83 and D-87 reworded in place** · 2026-12-24
+The owner asked for plainer wording on what `example` is and where seven of the notes come from. The
+three entries were edited directly, an exception to the append only rule. Their decisions, dates and
+results are unchanged.
