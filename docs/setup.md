@@ -1,7 +1,7 @@
 # Run Practice Memory on your own instance
 
-The [README](../README.md) covers what this is and how to run the tests without an instance. This page is the
-full setup. Run every command from the repository root.
+To run only the tests, without an instance, use the short version in the [README](../README.md). Run every
+command from the repository root.
 
 You need Python 3.14, Node, Claude Code, and admin on a ServiceNow instance. **Steps 3 and 5 onward
 have only ever run against the original instance**, so expect to find something this guide missed.
