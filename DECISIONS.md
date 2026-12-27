@@ -737,9 +737,9 @@ lint-clean; the first score is one `export` away.
 **D-53 · The answer-layer judge works without an API key. Grading and scoring are separate** · 2026-08-29
 `judge_answers.py` splits into `--emit` (write a grading pack) and `--score` (read verdicts back).
 Neither touches the network. The direct-API path remains for anyone who can use a key.
-*Why:* an API key is not permitted in this enterprise. That rules out the obvious implementation
+*Why:* I didn't use an API key for this. That rules out the obvious implementation
 and rules out nothing else, because the model does not have to be reached programmatically to be in
-the loop. Claude Code and Claude Enterprise are already licensed here, and a pack pasted into
+the loop. Claude Code and Claude Enterprise work without one, and a pack pasted into
 either is the same model doing the same judging.
 *The pack deliberately omits the mark scheme.* No `expected_notes`, no `must_abstain`. A grader who
 can see which questions are meant to be declined is not grading. This also makes the pack safe to
