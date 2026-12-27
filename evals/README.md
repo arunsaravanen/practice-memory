@@ -76,7 +76,7 @@ Retrieval, one command, no network beyond ServiceNow:
 ```
 
 The answer layer needs a person, because grading requires a model reading the notes
-and this enterprise does not permit an API key (D-53). Three steps:
+and I didn't use an API key for this (D-53). Three steps:
 
 ```bash
 .venv/bin/python tools/judge_answers.py --emit evals/results/grading-pack.md --negatives-only
