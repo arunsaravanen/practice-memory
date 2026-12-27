@@ -37,9 +37,10 @@ to 600 records. That argument has never been tested at 200 to 600 records.
 
 ## Measurement
 
-**The eval set was written by the person who built the system.** This is the weakest link in every
-number the project reports. The same person chose the retrieval design, wrote the server
-instructions, and decided which questions should be answerable.
+**The eval set was written inside the project that built the system.** This is the weakest link in
+every number the project reports. The retrieval design, the server instructions and the choice of
+which questions should be answerable all came from the same place: one person working with a coding
+agent. There is no record of who wrote which question.
 
 *Why accepted:* there was no second person available. It is mitigated and not solved: the grading
 pack deliberately omits the mark scheme, so whoever grades cannot see which questions are meant to

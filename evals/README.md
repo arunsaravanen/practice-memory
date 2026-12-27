@@ -2,9 +2,9 @@
 
 ## What this folder is, in plain terms
 
-An eval is a test set. You wrote 45 questions and, for each one, the answer you
-would accept. A script asks the system all 45 and counts how many it gets right.
-That is the whole idea. It is a spelling test for the software.
+An eval is a test set. This one has 45 questions and, for each one, the answer
+that would be accepted. A script asks the system all 45 and counts
+how many it gets right. That is the whole idea. It is a spelling test for the software.
 
 25 of the questions have a real answer somewhere in the corpus. **20 are traps:**
 questions the system is supposed to refuse, because no field note covers them.

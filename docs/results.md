@@ -136,8 +136,8 @@ instructions lose their abstention and citation clauses. None of this is a guara
 - **Scale:** 33 notes, against a design aimed at 200 to 600. The argument for keyword search over
   embeddings has never been tested at that size.
 - **Other people:** no question came from a real second user, and nobody else has captured a note.
-- **Independence:** the person who built the system wrote the eval. Hiding the mark scheme removes
-  grader bias, not authorship bias.
+- **Independence:** the eval was written inside the project that built the system. Hiding
+  the mark scheme removes grader bias, not authorship bias.
 - **Grader setup:** the 2026-08-30 grader was a subagent given only the pack, so its prompt still came
   from the building session (D-76).
 - **Speed:** latency has never been measured.

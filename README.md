@@ -45,8 +45,8 @@ covers this" from Claude counted as a failure. On the same 20 trap questions, se
 full answer scores 19. The most useful lesson I took from this project is to score what the user sees before
 tuning anything. [How the numbers were measured](docs/results.md) includes where they were wrong.
 
-This has one builder, one instance and no second user. 20 of the 33 notes are synthetic, and I
-wrote the test questions myself. [The full list of limits](docs/limits.md) has the rest.
+This has one builder, one instance and no second user. 20 of the 33 notes are synthetic, and the
+test questions come from the same project as the system. [The full list of limits](docs/limits.md) has the rest.
 
 ## Try it in two minutes
 
